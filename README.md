@@ -1,123 +1,72 @@
 # Purpose-First Outline
 
-[中文版 (Chinese)](./README.zh-CN.md)
+[中文版](./README.zh-CN.md)
 
-Turn a complete but unorganized idea into a paper-ready, auditable outline — a purpose-first outlining and auditing workflow for AI agents.
+An AI agent skill for turning a complete but unorganized idea into a structured, source-checked outline for a paper, chapter, or report.
 
-## What makes this tool different
+## What it does (and what it refuses to do)
 
-**Zero organization required up front.**  
-As long as your idea for a paper, chapter, or report is complete, you can start right away — even if you have not organized a single section yet. Drop in scattered chat logs, rough notes, coding criteria, data, results, and half-abandoned drafts. The workflow sorts out what is current, superseded, or dropped, and grows a rigorous, evidence-backed outline straight from your own framework.
+If your thinking for a paper or report is already complete, you can use this workflow even before you have organized a single section. Point the agent at whatever holds your work right now — scattered conversations, rough notes, coding criteria, data, results, or half-abandoned drafts. It sorts out what is still active from what was replaced or dropped, and builds an outline directly from your own framework.
 
-**No shortcuts on thinking.**  
-This workflow only builds from what is genuinely in your thinking and materials. It does not invent research targets, sections, or arguments for you; whenever something is still unsettled, it records it as an open question instead of guessing. And **on every single round, it sends the entire updated Purpose Table back to you and refuses to proceed until you confirm it**. It takes over the chore of organizing a complete idea into a structure — while forcing your own logic to hold up at every step.
+It will not, however, do the thinking for you. The workflow only works from what is actually in your materials and decisions. It does not invent research questions, sections, or arguments, and when something is still unsettled, it records it as an open question instead of guessing. On every round of revision, it sends the full Purpose Table back to you and waits for your confirmation before touching anything else. It takes over the work of organizing your ideas, while making you verify the logic at every turn.
 
----
+## Why it exists
 
-## The failure this workflow fixes
+When asked to plan a long piece of writing, an AI agent usually works backwards: it starts from whatever materials are sitting in front of it and tries to assemble an outline upward, instead of starting from the purpose and deciding what belongs. That habit creates a familiar set of problems:
 
-When AI agents draft long-form outlines, their direction of work is usually reversed: they build from whatever materials are at hand toward a purpose, instead of from the purpose toward the content. That reversal causes five compounding failures:
+- **Guessed purposes.** The agent grabs the literal wording of your prompt, a research finding, or a rule from a previous task and treats that as the paper's goal.
+- **Cherry-picked sources.** Sources are assigned a point before they are read, and the agent searches the original text for a half-sentence that sounds right.
+- **Cluttered outlines.** Points get included because they are in the notes or broadly on topic, even when cutting them would not hurt the argument.
+- **Missing context at handoff.** When the outline goes to a writer or another agent without each paragraph's purpose or what each source actually shows, the writer can only expand bullet labels mechanically.
+- **Skipped steps and surface patches.** In long sessions, the agent relies on memory, writes "same as above," or patches only the single line you pointed out without fixing the upstream mistake.
 
-1. **Borrowed purposes.** The agent grabs whatever is nearest — the literal request, a research finding, or a constraint from a previous task — and builds the whole outline on a drifting foundation.
-2. **Backwards reading.** Sources get assigned a claim before they are read, and the agent hunts the original text for a matching half-sentence that collapses at the first follow-up question.
-3. **Padding by relevance.** Points enter the outline because they exist in the notes or touch the topic, even when removing them leaves the argument untouched.
-4. **Purposeless handoffs.** When an outline is handed to a writer or another agent without paragraph purposes or what each source actually does, the writer can only expand labels mechanically and keep reading sources backwards.
-5. **Silent skipping and spot-patching.** Across long sessions, the agent skips checks from memory or writes "same as above"; when corrected, it patches only the spot pointed at while leaving upstream flaws intact.
+This skill turns the direction around and adds mechanical checks so the agent cannot quietly skip steps.
 
-**Purpose-First Outline** brings state tracking, deterministic static checks, and fresh-context review from software engineering into academic and long-form writing — turning "from purpose to content" into an enforceable workflow.
+## How the workflow runs
 
----
+The workflow has seven steps. All tracking lives in one working file (`Purpose_Workfile_<piece>_<YYYY-MM-DD>.md`), while the finished outline is written to a separate, clean file (`Outline_<piece>_<YYYY-MM-DD>.md`) with no internal codes or IDs.
 
-## Core mechanisms
+1. **Collect the framework.** List every file and message in scope with its date and status (current, superseded, or abandoned). Sort the substantive points into five categories: verbatim settled wording, settled decisions, goals, open questions, and user corrections (scoped as task-only or general so old rules do not leak in).
+2. **Derive the purposes, then pause for confirmation.** Write the purpose of the whole piece and of each section. Keep two columns strictly separate: **Purpose** (how this section serves the whole piece) and **Means** (what the reader needs to know or accept by the end of it). The whole-piece purpose cannot be a finding or an answer to the research question. Every time you send a new message, the agent updates the **entire** Purpose Table, marks what changed, and waits for your confirmation before continuing.
+3. **Read sources forward.** Make one card per source with two sections written in order:
+   - **A. What the source does on its own**, written from the original *without looking at the outline* (its question, data and method, conclusion, what it argues against, and how much was actually read).
+   - **B. What it can and cannot do here**, where every sentence must rest on A. Any source whose A does not support a purpose gets cut.
+4. **Write the outline and run the deletion test.** Write the outline as a standalone document you can read without opening the working file: each section opens with its purpose, each paragraph heading states the paragraph's purpose, each point is a full sentence linked logically to the one before it, and an annotated bibliography at the end summarizes both what each source does itself and what role it plays here. In the working file, every point must pass a **deletion test**: if removing the point does not break the paragraph's purpose, cut it.
+5. **Check in three passes.**
+   - **Structure script (`scripts/check_workfile.py`)**: a standard-library Python 3 script that checks for missing sections or completion records, placeholder text ("same as above", "TBD", etc.), broken ID references, mismatched counts between the outline, purpose table, and source cards, unconfirmed purpose rounds, and internal IDs leaking into the outline.
+   - **Fresh-context reviewer (`references/checker_prompt.md`)**: a new, non-forked subagent given only the working file, the outline, and the original source paths. Because it has none of the prior conversation, anything not written in the file counts as not done. It audits eight items, including spot-checking source cards against the original texts and checking whether open questions were quietly treated as settled.
+   - **Top-down self-check**: a full pass from whole piece → section → paragraph → point, verifying both coverage and the deletion test.
+6. **Hand off with purpose (optional).** When passing the outline to someone else or another agent to draft prose, send the standalone outline as-is so the writer sees each paragraph's goal and each source's actual scope. Check the returned draft point by point for both factual accuracy and whether each point still does its job.
+7. **Fix from the root on corrections.** When you point out a mistake, the agent does not patch just that spot. It identifies which step the mistake started in (framework, purpose, source, content, or handoff), confirms with you, redoes everything from that step down, and reruns step 5.
 
-### 1. Ingest raw materials & version the framework (Step 1)
-Before planning any section, the workflow builds a **Scope List** covering every message, draft, coding criterion, data file, and result in scope, tagging each with its date and status (`现行` current / `被 Mx 取代` superseded / `已放弃` abandoned) so dropped approaches and outdated rules stay out of the outline. Substantive items are then sorted into a five-type **Framework Card**:
-- **Fixed wording** (`定稿表述`): verbatim settled text such as research questions or definitions
-- **Settled decisions** (`已定决定`): choices already made in discussion or project records
-- **Goals** (`目标`): what the author wants achieved (reasons recorded separately and never turned into tasks)
-- **Open questions** (`待决问题`): unsettled points kept open and never treated as decided
-- **Corrections** (`纠正`): user constraints tagged with scope (`本任务` task-only vs. `通用` general) so past tasks cannot leak into new ones
+> **Language note:** `SKILL.md` and `references/checker_prompt.md` are written in English, while the working-file template (`templates/workfile.md`) and validation script (`scripts/check_workfile.py`) currently match Chinese section and column headers.
 
-### 2. Separate Purpose from Means & resend the full table every round (Step 2)
-The workflow derives the whole-piece purpose and every part's purpose strictly from the Framework Card, splitting two columns that are routinely conflated:
-- **Purpose**: how this part serves the whole-piece purpose directly (what it delivers naturally becomes the starting ground for the next part).
-- **Means**: what the reader must accept or know after reading this part.
-
-The whole-piece purpose is never a finding or the answer to the research question, and the validation script explicitly blocks writing reader takeaways ("the reader must accept/know…") into the Purpose column. Every time the user sends a new message — whether the table changed or not — the agent updates the **complete Purpose Table**, marks this round's changes inside it, and waits for explicit confirmation before moving on.
-
-### 3. Forward reading with A/B isolated Source Cards (Step 3)
-Every paper, dataset, or document gets a two-column card written strictly in order:
-- **Column A — What it does itself**: written from the original source *without looking at the outline* (research question, data and method, conclusion, what it argues against, and what was actually read: full text / pages / abstract).
-- **Column B — What it can do for this piece**: which purpose row it serves, how, and what it *cannot* do. Every claim in B must rest on A.
-
-Any source whose Column A does not support a purpose in the table gets no place in the outline. The check script rejects citations to sources marked as having no use.
-
-### 4. Physical separation of audit ledger and readable outline (Step 4)
-Strict traceability requires IDs, version tracking, and per-point checks, yet putting codes inside an outline ruins readability. This workflow splits them into two sibling files:
-- **Working file (`Purpose_Workfile_<piece>_<YYYY-MM-DD>.md`)**: the full audit ledger holding all IDs (`M/F/P/S`), version statuses, round-by-round confirmation logs, source cards, per-point deletion tests, check results, handoffs, and correction logs.
-- **Outline file (`Outline_<piece>_<YYYY-MM-DD>.md`)**: a clean standalone document readable on its own. Each part opens with its purpose, each paragraph heading states `### 第 N 段：<paragraph purpose>`, each point is a complete sentence carrying its logical link to the point before, and an annotated bibliography at the end states what each source does itself and what it does in this piece. The check script forbids any internal row IDs or codes from leaking into the outline.
-
-Every point must also pass the **Deletion Test**: if this point is removed, does the paragraph's purpose fail? If not, delete it.
-
-### 5. Three-layer anti-shortcut verification (Step 5)
-- **5a. Deterministic Python script (`scripts/check_workfile.py`)**: zero external dependencies (Python 3 standard library only). Verifies every section and completion record exists, blocks placeholder text ("same as above", "TBD", etc.), checks ID cross-references and counts across the scope list, framework card, purpose table, source cards, and outline, and ensures every round in the purpose log has user confirmation.
-- **5b. Fresh-context checker (`references/checker_prompt.md`)**: spawns a brand-new, non-forked subagent with zero prior conversation context, passing only the working file, outline, and source paths. Anything not written in the file counts as not done. It audits eight substantive criteria — including spot-checking source cards against original texts, catching open questions silently treated as settled, and checking that negations in the outline have a stated source.
-- **5c. Top-down self-check**: walks through every part, every paragraph, and every point in order (`whole → part → paragraph → point`) to verify both coverage and the deletion test. Any failure sends the work back to the step where the error began.
-
-### 6. Purpose-carrying handoff & root-cause rollback (Steps 6–7)
-- **Purpose-carrying handoff**: when delegating drafting to a colleague or another agent, the outline itself carries every paragraph's purpose and every source's original scope; returned drafts are verified per point for both factual accuracy and whether the point still achieves its purpose.
-- **Root-cause rollback**: when the user flags an error, the agent never patches only the spot pointed at. It identifies which step the error started in (framework → 1, purpose → 2, source → 3, content → 4, handoff → 6), confirms with the user, redoes everything from that step down, and reruns all three checks.
-
----
-
-## Workflow at a glance
-
-```text
-Step 1  Collect framework ── Scope list (dates & status) → 5-type Framework Card
-          ↓
-Step 2  Derive purposes ──── Separate Purpose vs. Means → Send full table every round & wait
-          ↓
-Step 3  Read forward ─────── Column A from original (no peeking at outline) → Column B grounded in A
-          ↓
-Step 4  Write outline ────── Clean standalone outline + Deletion Test + Annotated bibliography
-          ↓
-Step 5  Three-layer check ── Python script → Fresh-context subagent → Whole→Point self-check
-          ↓
-Step 6  Handoff & verify  /  Step 7  Rollback to root-cause step on any correction
-```
-
----
-
-## Repository structure
+## Repository layout
 
 ```text
 purpose-first-outline/
-├── SKILL.md                      # Complete 7-step workflow, rules, and paragraph drafting guide
+├── SKILL.md                      # Full 7-step workflow and paragraph-by-paragraph drafting rules
 ├── templates/
-│   └── workfile.md               # Purpose working file template (audit ledger)
+│   └── workfile.md               # Working-file template (sections 1–7)
 ├── scripts/
-│   └── check_workfile.py         # Deterministic Python 3 structure checker (stdlib only)
+│   └── check_workfile.py         # Python 3 structure checker (stdlib only)
 └── references/
-    └── checker_prompt.md         # Audit prompt for the fresh-context subagent
+    └── checker_prompt.md         # Prompt for the fresh-context review subagent
 ```
 
----
+## Usage
 
-## Quick start
-
-1. Place this directory in your AI agent's skills folder (e.g., `~/.agents/skills/purpose-first-outline/` or `~/.skills/purpose-first-outline/`).
-2. Invoke `/purpose-first-outline` in your agent tool and point it to your unorganized notes, chat records, data, and source files.
-3. Run the structure check at Step 5a (or anytime during drafting):
+1. Copy this folder into your agent's skills directory (for example, `~/.agents/skills/purpose-first-outline/` or `~/.skills/purpose-first-outline/`).
+2. Invoke `/purpose-first-outline` and give the agent the paths to your notes, chat records, data, and sources.
+3. Run the structure check at step 5a (or at any checkpoint):
 
 ```bash
 python3 scripts/check_workfile.py <path-to-working-file>
 ```
 
-Exit code `0` means all structural checks pass; exit code `1` lists every missing section, placeholder, broken ID, count mismatch, or unconfirmed purpose round.
+The script exits with `0` on pass, or `1` with a list of every structural error it caught.
 
----
+## Good fit / poor fit
 
-## Who this is for (and who it is not for)
-
-- **For**: Researchers, students, and long-form writers who already have a complete idea scattered across notes, data, and conversations and want to turn it into a tight, source-faithful outline; users running multi-agent writing workflows that need clean, purpose-carrying handoffs.
-- **Not for**: Anyone hoping to drop in a broad topic and let AI invent the thesis and generate an essay effortlessly — this workflow refuses to design your argument for you, and it will keep handing the complete Purpose Table back to you every round until you verify every step yourself.
+- **Good fit:** You already have a complete idea for a paper, chapter, or report scattered across notes, chats, and data files, and want a disciplined outline where every point and citation earns its place — or you hand outlines to another writer or agent to draft.
+- **Poor fit:** You want to type in a vague topic and let AI invent the argument and write the outline for you. This workflow will keep putting the full Purpose Table back in front of you until you confirm every step yourself.
