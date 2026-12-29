@@ -1,104 +1,104 @@
-# 目的工作文件：<篇名与任务>
+# Purpose Working File: <piece title & task>
 
-每一步只写自己这一节。每轮开工先读这份文件。“同上”“已完成”“见前文”不算内容。
-编号规则：材料 M1、M2…；框架卡 F1、F2…；目的 P0（全文）、P1、P2…；文献卡 S1、S2…（只在工作文件里用；大纲的点按位置称呼，如“Method 第3段第2点”）。
+Each step writes only into its own section. At the start of every round, read this file first. Placeholders ("same as above", "done", "see above", "TBD", "TODO", "同上", "已完成", "见前文") are not output.
+ID conventions: materials `M1`, `M2`…; framework rows `F1`, `F2`…; purposes `P0` (whole piece), `P1`, `P2`…; source cards `S1`, `S2`… (used only in this working file; outline points are referenced by position, e.g. `Method P3.2`).
 
-## 1a 范围清单
+## 1a Scope list
 
-日期写文件里的版本日期或会话日期。状态只能是：现行、被 Mx 取代、已放弃。编码标准、数据、结果这类项目记录是用户写下来的决定，也要列。已放弃的材料照样列出、标明，但不再使用。
+Write the version date from the file or the conversation date. Status must be one of: `current`, `superseded by Mx`, `abandoned`. Project records such as coding criteria, data, and results are decisions written down by the user and must be listed. Abandoned materials stay listed and marked, and are not used.
 
-| # | 材料 | 位置 | 日期 | 状态 | 处理情况 |
+| # | Material | Location | Date | Status | Handled |
 |---|---|---|---|---|---|
-| M1 | <这次任务里用户的哪条消息 / 哪份文件> | <会话或文件路径> | <版本日期或会话日期> | <现行 / 被 Mx 取代 / 已放弃> | <已处理 / 无内容> |
+| M1 | <user message or file in scope> | <conversation or file path> | <YYYY-MM-DD> | <current / superseded by Mx / abandoned> | <done / none> |
 
-完成记录（第1a步）：<范围内共几项，全部已处理或标无内容；每项都有日期和状态>
+Completion (step 1a): <total items in scope; all marked done or none; every item has a date and status>
 
-## 1b 框架卡
+## 1b Framework card
 
-类型只能是：定稿表述、已定决定、目标、待决问题、纠正。定稿表述照抄原文；其余用用户的术语写成一句话。两行说同一件事而内容不同时，较新的为准，旧行内容末尾写（已被 Fx 取代）。项目记录里的规则不能写成待决问题。理由没有就写“—”。适用范围只能是：本任务、通用。
+Type must be one of: `fixed wording`, `decision`, `goal`, `open question`, `correction`. Quote `fixed wording` verbatim; write the rest as one clean sentence in the user's own terms. When two rows disagree on the same matter, the later one holds: append `(superseded by Fx)` to the older row's content. Never turn a rule from a project record into an `open question`. Write `—` in Reason if none. Scope must be `task-only` or `general`.
 
-| # | 类型 | 内容 | 理由 | 出处 | 适用范围 |
+| # | Type | Content | Reason | Source | Scope |
 |---|---|---|---|---|---|
-| F1 | <类型> | <内容> | <理由或 —> | <M编号> | <本任务 / 通用> |
+| F1 | <type> | <content> | <reason or —> | <M id> | <task-only / general> |
 
-完成记录（第1b步）：<1a 每项都有对应的行或标了无内容；每行六栏都已填>
+Completion (step 1b): <every item in 1a has rows here or is marked none; all six columns filled>
 
-## 2 目的表
+## 2 Purpose table
 
-层级只能是：全文、部分。全文只有一行（P0）。“目的”写这部分怎样服务全文目的；目的里提到的对象要写出具体内容（说研究问题就写出研究问题）。为下一部分提供的基础就是这个目的交付的东西，不另写一句；另写的句子如果在描述下一部分的工作或重复本部分的方式，就是写错。各部分不是彼此服务，而是各自服务全文目的。“达成方式”写读者读完这部分要接受或知道什么，靠这些达到目的。方式不能写进目的一栏。前提来自上一部分的写 P 编号，第一部分写“—”。
+Level must be `whole` or `part`. Exactly one `whole` row (`P0`). **Purpose** states what the whole piece aims to accomplish and how each part serves `P0` directly; name every referenced concept concretely (if mentioning the research question, write it out). The ground a part provides for the next part is simply what its purpose delivers — do not add a separate clause describing the next part's job or restating this part's means. Parts serve `P0` directly, not one another. **Means** states what the reader must know or accept after this part to achieve its purpose; never write means in the Purpose column. Write the previous `P` id in Builds on (`—` for the first part).
 
-| # | 层级 | 名称 | 目的 | 达成方式 | 前提来自 | 依据 |
+| # | Level | Name | Purpose | Means | Builds on | Basis |
 |---|---|---|---|---|---|---|
-| P0 | 全文 | <篇名> | <全文目的> | <怎样达到> | — | <F编号> |
-| P1 | 部分 | <部分名> | <怎样服务全文目的，为下一部分提供什么基础> | <读者要接受或知道什么> | — | <F编号> |
+| P0 | whole | <piece title> | <whole-piece purpose> | <how it achieves P0> | — | <F ids> |
+| P1 | part | <part name> | <how this part serves P0> | <what the reader must know or accept> | — | <F ids> |
 
-### 目的表更新记录
+### Purpose table update log
 
-每一轮都要写一行，包括没有变化的轮次（写“未变”和原因）。“一轮”指用户为这篇东西发来一条要求工作的消息。每一轮都把完整的新版目的表发给用户（本轮改动在表内标出），等用户确认后才能继续，所以每一行的“用户确认”都必须填写。第一行是首次定稿。
+Add one row for every round, including rounds where nothing changed (write `unchanged` and why). A round is each time the user sends a message asking for work on this piece. Send the complete updated Purpose Table every round (with this round's changes marked inside it) and wait for confirmation before continuing, so User confirmation must always be filled. Row 1 is the initial confirmation.
 
-| 轮次 | 本轮消息带来了什么 | 目的表改了什么 | 用户确认 |
+| Round | What this message brought | What changed in the purpose table | User confirmation |
 |---|---|---|---|
-| R1 | <首次推出目的表> | <新建 P0–Pn> | <日期；用户改了什么，没改写“未改”> |
+| R1 | <initial purpose derivation> | <created P0–Pn> | <YYYY-MM-DD; user edits or "unchanged"> |
 
-完成记录（第2步）：<全文目的不是发现或答案；各部分首尾相接；每条可追溯到 1b>
+Completion (step 2): <P0 is not a finding or answer; parts connect in order; every row traces to 1b>
 
-## 3 文献卡
+## 3 Source cards
 
-A 栏只按原文写，写的时候不看大纲。B 栏每句都要在 A 栏有依据。B 栏“能替本文做什么”写 P 编号；没有用处就写“无”，这张卡就不能被大纲引用。
+Write Column A strictly from the original without looking at the Purpose Table or any outline draft. Every sentence in Column B must rest on Column A. In `B Role in this piece`, cite `P` ids; if the source cannot support any purpose, write `none` (the card then cannot be cited in the outline).
 
-### S1 <作者 年份 题目>
-- 读了什么：<全文 / 第几页 / 只读了摘要>
-- A 问题：
-- A 数据与方法：
-- A 结论：
-- A 反驳什么：<没有就写“无”>
-- B 能替本文做什么：
-- B 不能做什么：
+### S1 <Author Year Title>
+- Read: <full text / pages X–Y / abstract only>
+- A Question:
+- A Data & Method:
+- A Conclusion:
+- A Argues Against: <write "none" if none>
+- B Role in this piece:
+- B Cannot do:
 
-完成记录（第3步）：<范围内共几份材料，每份都有卡，两栏都已填>
+Completion (step 3): <total sources in scope; every source has a card with both columns filled>
 
-## 4 大纲
+## 4 Outline
 
-大纲文件：<大纲文件名，与工作文件放在同一文件夹>
+Outline file: <outline filename in the same folder as this working file>
 
-大纲写在单独的文件里，用户不打开工作文件也能读：每部分一节，开头一句写这部分的目的；每段标题写成“### 第 N 段：<段目的>”，段目的写这一段怎样服务所属部分的目的；各点按顺序写成完整的句子，与上一点的关系写进句子里，文献写成“作者（年份）”；文末附 annotated bibliography（每篇文献写它自己做了什么、在本文做什么用）。大纲文件里不出现任何编号或代号。
+Write the outline as its own standalone file in the user's language so the reader can follow it without opening this working file: one `##` section per part opening with that part's purpose in one sentence; each paragraph headed `### <Paragraph N>: <paragraph purpose>` (in the user's language, e.g. `### Paragraph 1: ...`, `### 第 1 段：...`, `### Paragraphe 1 : ...`); points in order as complete sentences carrying their logical link to the point before and citing sources as `Author (Year)`; at the end an annotated bibliography (`## Annotated bibliography` or localized equivalent) giving what each source does itself (from Column A) and what it does in this piece. No internal IDs or codes anywhere in the outline.
 
-下表逐点核对，位置写成“部分 第几段第几点”（如“Method 第3段第2点”）。依据写 S 或 F 编号。删除测试写：删掉这一点后本段目的是否还能达到，以及结论（保留的理由）。
+Check every point below using language-neutral position `<Part> P<para>.<point>` (e.g. `Method P3.2`). Cite `S` or `F` ids in Basis. In Deletion test, state whether the paragraph's purpose fails if this point is removed, and why it stays.
 
-| 位置 | 替本段完成什么 | 依据 | 删除测试 |
+| Position | What it completes for the paragraph | Basis | Deletion test |
 |---|---|---|---|
-| <部分 第1段第1点> | <作用> | <S/F编号> | <删掉后…，保留> |
+| <Part P1.1> | <job for paragraph purpose> | <S/F ids> | <if removed..., keep> |
 
-完成记录（第4步）：<大纲文件已写成，共几点，每点各栏已填，都通过删除测试>
+Completion (step 4): <outline file written; total points; every row filled and passed deletion test>
 
-## 5 核对
+## 5 Checks
 
-### 5a 结构脚本
-结果：<脚本输出的最后一行>
+### 5a Structure script
+Result: <last line of check_workfile.py output>
 
-### 5b 新上下文检查者
+### 5b Fresh-context checker
 
-| 项 | 结果 | 理由 |
+| Item | Result | Reason |
 |---|---|---|
-| <检查项> | <过 / 不过> | <理由，写出涉及的位置或编号> |
+| <check item> | <pass / fail> | <reason with positions or IDs> |
 
-### 5c 自查（每部分、每段、每点各一行：部分看几段合起来够不够达到部分目的；段看各点合起来够不够达到段目的、删掉它部分目的还在不在；点做删除测试）
+### 5c Self-check (one row per part, per paragraph `<Part> P<n>`, and per point `<Part> P<n>.<m>`: parts check coverage; paragraphs check coverage and whether the part fails without them; points check deletion test and latest project records)
 
-| 位置 | 结果 | 理由 |
+| Position | Result | Reason |
 |---|---|---|
-| <部分> | <过 / 不过> | <理由> |
-| <部分 第1段> | <过 / 不过> | <理由> |
-| <部分 第1段第1点> | <过 / 不过> | <理由> |
+| <Part> | <pass / fail> | <reason> |
+| <Part P1> | <pass / fail> | <reason> |
+| <Part P1.1> | <pass / fail> | <reason> |
 
-完成记录（第5步）：<三项核对都已完成，没有“不过”留着>
+Completion (step 5): <all three checks complete; zero fail items remaining>
 
-## 6 交接
+## 6 Handoff
 
-<没有执行者就写“本任务无交接”。有的话写：交给谁、工单原文、交回后每点的准确度和作用核对结果。>
+<If no separate executor, write "No handoff for this task." Otherwise record: recipient, exact brief, and per-point checks on accuracy and purpose fulfillment after return.>
 
-完成记录（第6步）：<无交接 / 已交接并核对完>
+Completion (step 6): <no handoff / handed off and verified>
 
-## 7 纠正记录
+## 7 Correction log
 
-| # | 用户的纠正 | 错在哪一步 | 回到哪一步重做 | 改了什么 |
+| # | User's correction | Step where error began | Step redone from | What changed |
 |---|---|---|---|---|
