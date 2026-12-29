@@ -1,0 +1,71 @@
+# Purpose-First Outline
+
+[English](./README.md) | [中文](./README.zh-CN.md) | [日本語](./README.ja.md)
+
+**Purpose-First Outline** est une compétence (skill) pour agent IA conçue pour bâtir un plan de rédaction en partant toujours de l'objectif. Elle force l'agent à rester ancré sur votre but plutôt que de se laisser happer par les matériaux sous la main ou des problèmes de surface (ce qu'ils font presque systématiquement !). Elle dérive les objectifs avant de toucher au contenu, impose une lecture frontale de chaque source avant de lui assigner un rôle, et associe un script de vérification structurelle à un relecteur indépendant sans historique de conversation afin d'empêcher l'agent de sauter des étapes ou de déformer vos sources.
+
+En tant qu'auteur à préparation en amont (*front-loaded writer*), j'aime tout structurer avant d'écrire afin de rédiger d'une traite à partir du plan, sans revenir sans cesse fouiller dans mes documents. Cette compétence épouse fidèlement l'architecture de votre argumentation pour produire un plan complet et autonome sur lequel vous pouvez rédiger directement.
+
+## Pourquoi j'ai créé cette compétence
+
+Les LLM excellent pour proposer des solutions, mais peinent à garder un objectif global en tête. Là où un humain aborde un travail théorique ou argumentatif avec des questions précises, un LLM part volontiers de ce qui se trouve le plus près dans son contexte. On admire souvent la vitesse à laquelle un agent IA retrouve et réorganise l'information. Beaucoup d'auteurs qui réfléchissent en amont ont tenté de fournir tout le travail conceptuel d'un bloc, en espérant que l'agent transforme bibliographies annotées, brouillons, notes de conception, croquis et résultats d'essais en un plan d'article prêt à rédiger sans allers-retours. En pratique, le résultat est presque toujours décevant !
+
+Subramonyam et al. ([CHI 2024](https://arxiv.org/html/2309.14459v2)) appellent ce phénomène le **Gulf of Envisioning** (*fossé de projection*) : dans un dialogue libre par prompt, il manque une couche intermédiaire partagée entre les objectifs de l'utilisateur et la sortie du modèle, ce qui rend difficile à la fois de traduire une intention abstraite en instructions et de vérifier si le résultat répond vraiment à cette intention. Un autre de mes projets de skill analyse un décalage cognitif proche entre humain et LLM — la pensée humaine est *orientée vers un but et heuristique*, tandis qu'un LLM est *lié au contexte et exhaustif* — si bien que la hiérarchie et les liens entre documents ne se transmettent jamais complètement. Au moment de dresser un plan, l'agent assemble alors mécaniquement ce qui traîne dans le dossier sans examiner la logique propre de chaque texte ni comment les pièces s'articulent entre elles. On aboutit vite à un usage spécieux des sources et à un plan boursouflé.
+
+![Gulf of Envisioning dans l'interaction Humain-LLM (Subramonyam et al., CHI 2024, Fig. 3)](https://arxiv.org/html/2309.14459v2/llmModel.png)
+*Figure 3 tirée de Subramonyam et al. (CHI 2024), [Bridging the Gulf of Envisioning: Cognitive Design Challenges in LLM Interfaces](https://arxiv.org/html/2309.14459v2) (arXiv:2309.14459).*
+
+La plupart des skills de rédaction existants contournent le problème en appliquant une recette standard — conventions de revues académiques ou guides d'ateliers d'écriture — ce qui écrase vite l'originalité d'une recherche et se prête mal à l'adaptation. J'ai donc conçu une compétence qui place l'autonomie de l'auteur au premier plan : un suivi répété des objectifs maintient l'ensemble du plan arrimé à ce que vous avez validé.
+
+## Quand l'utiliser
+
+Si votre réflexion pour un article, un chapitre ou un rapport est déjà complète, vous pouvez utiliser cette compétence avant même d'avoir structuré une seule section. Confiez-lui vos discussions éparses, brouillons, notes et documents de projet (grilles de codage, données, résultats) : elle sépare ce qui reste actif de ce qui a été remplacé ou abandonné, puis bâtit le plan strictement à partir de votre propre cadre.
+
+Elle ne pensera toutefois pas à votre place. Chaque point du plan doit provenir de vos idées et matériaux existants : l'agent n'invente ni question de recherche, ni section, ni argument, et consigne ce qui n'est pas tranché comme question ouverte au lieu de deviner. À chaque nouveau message — correction, ajout de document ou passage à la section suivante — il vous renvoie le **tableau complet des objectifs** (pour l'ensemble du texte et chaque partie) et attend votre accord avant de continuer. Si vos idées sont déjà mûres et que vous voulez seulement déléguer la mise en ordre, vous pouvez vous poser tranquillement avec une tasse de thé avant de rédiger. Même si certains choix restent ouverts, la méthode demeure utile : en vous remettant le tableau complet sous les yeux à chaque tour, elle vous montre précisément où une décision reste à prendre.
+
+## Comment le plan est construit et vérifié
+
+Le flux de travail comporte sept étapes, correspondant aux sections 1 à 7 du fichier de travail. Les deux premières verrouillent votre cadre et vos objectifs avant toute rédaction de contenu.
+
+**Étape 1 — Rassembler le cadre.** L'agent recense chaque fichier et échange du périmètre avec sa date et son statut (`current`, `superseded by Mx` ou `abandoned`) afin d'écarter les anciens brouillons. Il classe ensuite les éléments de fond dans une fiche de cadre en cinq catégories : formulations arrêtées (citées mot pour mot), décisions prises, objectifs (avec vos raisons consignées dans une colonne distincte pour éviter qu'une explication ne devienne une tâche supplémentaire), questions ouvertes et corrections adressées à l'agent. Chaque correction porte une portée `task-only` ou `general` : les règles générales valent pour d'autres projets, tandis que les règles `task-only` restent cantonnées à ce texte et font l'objet d'un contrôle ultérieur contre les fuites entre tâches.
+
+**Étape 2 — Dériver et valider le tableau des objectifs.** À partir du cadre, l'agent établit un tableau à deux colonnes distinctes pour l'ensemble du texte et chaque partie. **Objectif (`Purpose`)** indique ce que vise l'ensemble et comment chaque partie y contribue directement ; **Moyens (`Means`)** précise ce que le lecteur doit savoir ou admettre pour y parvenir. L'objectif global ne peut jamais être un résultat empirique ni la réponse à la question de recherche, et chaque partie sert directement l'objectif global plutôt que la partie voisine. Dans un article exploratoire, par exemple, l'*Objectif* de l'Introduction est de convaincre le lecteur que la question mérite d'être posée (ses *Moyens* listent les prémisses à faire accepter, comme la réalité du phénomène et les limites des explications existantes), tandis que celui de la Revue de littérature est de montrer que la question reste ouverte et de fournir les concepts nécessaires — ce que livre une partie sert ainsi naturellement de socle à la suivante. L'agent s'arrête tant que vous n'avez pas validé le tableau, puis le renvoie en entier à chaque tour (modifié ou non) en enregistrant votre validation en section 2 afin d'éviter toute dérive progressive.
+
+**Étape 3 — Lire les sources de manière frontale.** Une fois les objectifs confirmés, l'agent crée une fiche en deux colonnes pour chaque article, jeu de données ou document. La colonne A est rédigée uniquement à partir du texte original, sans consulter le tableau des objectifs ni aucun brouillon de plan (ce que vérifiera ensuite le relecteur indépendant) : question de la source, données et méthode, conclusion, thèses explicitement réfutées et portion réellement lue (texte intégral, pages précises ou résumé). La colonne B indique ensuite quel objectif la source peut servir et ce qu'elle ne peut pas faire, chaque affirmation devant s'appuyer sur la colonne A. Toute source dont le contenu propre ne soutient aucun objectif est marquée inutile et écartée du plan, si tentante que soit une demi-phrase isolée.
+
+**Étape 4 — Rédiger le plan et élaguer.** Le suivi interne et le plan final sont séparés en deux fichiers voisins. Les identifiants internes (`M1` matériaux, `F1` cadre, `P1` objectifs, `S1` sources), fiches, nom du fichier de plan et contrôles point par point restent dans `Purpose_Workfile_<piece>_<YYYY-MM-DD>.md`, tandis que `Outline_<piece>_<YYYY-MM-DD>.md` se lit de façon autonome, sans aucun code interne. Chaque partie s'ouvre sur son objectif en une phrase, chaque titre de paragraphe énonce comment ce paragraphe sert sa partie, chaque point est une phrase complète reliée logiquement à la précédente, et une bibliographie annotée finale rappelle ce que fait chaque source en propre et son rôle ici. Dans la section 4 du fichier de travail, chaque point conservé passe un **test de suppression** (si le retirer ne fait pas échouer l'objectif du paragraphe, on le supprime), et toute négation (« non pas X, mais Y ») n'est gardée que si l'affirmation réfutée figure réellement dans le texte ou ses sources.
+
+**Étape 5 — Passer trois vérifications dans l'ordre.** Une fois le plan rédigé, l'agent exécute trois filtres successifs :
+
+- **Script de structure (`scripts/check_workfile.py`).** Écrit uniquement avec la bibliothèque standard Python 3, il lit le nom du fichier de plan indiqué en section 4 et contrôle les deux fichiers : sections ou bilans manquants, textes bouche-trou (« same as above », « TBD », etc.), références `M/F/P/S` cassées, sources citées sans fiche utilisable (ou marquées inutiles), parties du tableau sans points (sauf report acté par une décision), lignes de contrôle manquantes, tours non confirmés, formulations de *Moyens* glissées dans la colonne *Objectif* et fuites de codes internes dans le plan.
+- **Relecteur indépendant (`references/checker_prompt.md`).** L'agent lance un sous-agent neuf (non forké), totalement dépourvu de l'historique de la conversation, en ne lui donnant que le fichier de travail, le plan et les chemins des sources originales — tout ce qui n'est pas écrit compte comme non fait. Ce relecteur évalue huit critères (`pass`/`fail`) : objectif global ; objectifs des parties et paragraphes ; intégrité du cadre (aucun appui sur un fichier remplacé/abandonné, aucune question ouverte traitée comme tranchée, aucune règle `task-only` venue d'une autre tâche) ; vérification par sondage d'au moins deux fiches contre les textes originaux ; ancrage de la colonne B dans la colonne A ; lisibilité autonome et honnêteté des tests de suppression ; source attestée pour chaque négation ; couverture réelle des objectifs.
+- **Autocontrôle descendant.** L'agent repasse du texte entier vers chaque partie, paragraphe et point pour vérifier la couverture, l'indispensabilité de chaque paragraphe, les tests de suppression et la conformité de chaque règle ou chiffre avec la dernière version des documents de projet (grilles de codage, données, résultats) plutôt qu'avec la mémoire ou un ancien brouillon.
+
+Tout échec renvoie le travail à l'étape d'origine du problème et relance les trois vérifications.
+
+## Passation pour la rédaction et gestion des corrections
+
+**Étape 6 — Transmettre avec les objectifs (ou rédiger paragraphe par paragraphe).** S'il n'y a pas d'autre rédacteur, la section 6 indique simplement l'absence de passation. Sinon, vous pouvez remettre directement le plan autonome à un collègue ou à un autre agent en lui demandant de lire les sources citées depuis le début et d'écrire chaque point pour qu'il remplisse son rôle ; au retour, l'agent vérifie chaque point sur l'exactitude face aux sources et données et sur l'atteinte de l'objectif. Si vous poursuivez la rédaction directement avec un agent IA, la compétence impose d'écrire un paragraphe à la fois — en recopiant d'abord son objectif puis en contrôlant chaque phrase juste après — afin qu'une erreur ne fasse pas boule de neige. Pour les auteurs bilingues qui relisent leurs textes en parallèle, l'agent rédige d'abord dans la langue cible puis traduit le texte validé dans l'autre langue.
+
+**Étape 7 — Corriger à la racine.** Lorsque vous signalez une erreur, l'agent ne rustine jamais la ligne pointée. Il détermine à quelle étape l'erreur a pris naissance (cadre → étape 1, objectif → étape 2, lecture des sources → étape 3, contenu du plan → étape 4, passation → étape 6), vous expose les répercussions, attend votre accord et reprend tout à partir de cette étape (en relançant l'étape 5 dès que les étapes 1 à 4 sont modifiées).
+
+## Installation et utilisation
+
+Compatible avec tout environnement d'agent IA prenant en charge les compétences basées sur `SKILL.md` et le lancement de sous-agents vierges (comme Claude Code, Codex ou Antigravity) :
+
+1. Clonez ou téléchargez ce dépôt dans le dossier de compétences de votre agent (par exemple `~/.agents/skills/purpose-first-outline/` ou `~/.skills/purpose-first-outline/`).
+2. Appelez `/purpose-first-outline` et fournissez à l'agent les chemins vers vos notes, discussions, données et sources.
+3. L'agent exécute les trois vérifications à l'étape 5 ; vous pouvez aussi lancer le script structurel manuellement à tout moment (en passant uniquement le fichier de travail, qui référence le plan voisin en section 4) :
+
+```bash
+python3 scripts/check_workfile.py <chemin-du-fichier-de-travail>
+```
+
+Le code de sortie `0` indique que tous les contrôles structurels passent ; `1` détaille chaque élément manquant, bouche-trou, identifiant cassé, écart de comptage ou tour non confirmé.
+
+Hormis les README, la compétence se compose de quatre fichiers et fonctionne pour rédiger dans **n'importe quelle langue** : les échanges, tableaux des objectifs, contenus des cellules et le plan autonome restent dans votre langue, tandis que le modèle de fichier de travail utilise un schéma anglais standard pour fiabiliser la validation par script (avec rétrocompatibilité pour les en-têtes chinois) :
+
+- `SKILL.md` : règles complètes du flux en sept étapes, critères d'achèvement et guide de rédaction paragraphe par paragraphe
+- `templates/workfile.md` : modèle de fichier de travail (schéma anglais standard, étapes 1 à 7)
+- `scripts/check_workfile.py` : vérificateur structurel multilingue en Python 3 (bibliothèque standard uniquement)
+- `references/checker_prompt.md` : prompt d'audit pour le sous-agent relecteur sans contexte

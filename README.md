@@ -1,6 +1,6 @@
 # Purpose-First Outline
 
-[中文版](./README.zh-CN.md)
+[中文](./README.zh-CN.md) | [Français](./README.fr.md) | [日本語](./README.ja.md)
 
 **Purpose-First Outline** is an AI agent skill for building writing outlines through purpose-first reading. It keeps the agent anchored to your objective instead of immediate content or surface issues (which agents gravitate toward all the time!). It derives purposes before touching content, reads every source forward before assigning it a role, and pairs a structure script with an independent, context-free reviewer so the agent cannot skip steps or distort sources.
 

@@ -1,6 +1,6 @@
 # Purpose-First Outline
 
-[English](./README.md)
+[English](./README.md) | [Français](./README.fr.md) | [日本語](./README.ja.md)
 
 **Purpose-First Outline** 是一个给 AI Agent 用的大纲 skill，帮你以「目的先行」的方式来读材料、搭大纲。它确保 Agent 始终对齐你的写作目标，而不是被眼前的材料或表面问题带偏（它们几乎每次都会这样！）。具体做法是先推导目的再碰内容、先正向读完每份材料再给它派活，并配合结构检查脚本和一个没有前序对话记忆的独立复核步骤，防止 Agent 跳步或歪曲文献。
 
